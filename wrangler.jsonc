@@ -1,18 +1,17 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "kgcheckin",
-  "main": "dist/index.js",
+  "main": "src/index.js",
   "compatibility_date": "2026-11-01",
-  "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
   },
   "triggers": {
     "crons": [
-      "17 10 * * *",
-      "17 20 * * *",
-      "18 40 * * *",
-      "*/10 * * * *"
+      "10 17 * * *", // 北京时间每天 01:10
+      "20 17 * * *", // 北京时间每天 01:20
+      "40 18 * * *", // 北京时间每天 02:40
+      "*/10 * * * *" // 每 10 分钟
     ]
   },
   "kv_namespaces": [
