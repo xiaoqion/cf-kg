@@ -1,23 +1,26 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kgcheckin",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
   },
+  // 四条独立 cron（免费版上限 5 条），避免「每次调用 50 子请求」上限被突破：
+  //   10 17 * * * → 北京 01:10 概念版签到
+  //   20 17 * * * → 北京 01:20 豪华 VIP + 金币批次 A
+  //   40 18 * * * → 北京 02:40 金币批次 B + 兑换
+  //   */10 * * * * → 每 10 分钟宝箱 1105 + 餐补 1108
   "triggers": {
-    "crons": [
-      "10 17 * * *", // 北京时间每天 01:10
-      "20 17 * * *", // 北京时间每天 01:20
-      "40 18 * * *", // 北京时间每天 02:40
-      "*/10 * * * *" // 每 10 分钟
-    ]
+    "crons": ["10 17 * * *", "20 17 * * *", "40 18 * * *", "*/10 * * * *"]
   },
+  // 首次部署前先创建 KV namespace 并把 id 填进来：
+  //   npx wrangler kv namespace create KG_KV
   "kv_namespaces": [
     {
       "binding": "KG_KV",
-      "id": "cf-kg"
+      "id": "1f8266b4a9da4381a6085fda7892e487"
     }
   ]
 }
