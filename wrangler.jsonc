@@ -1,20 +1,20 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kgcheckin",
-  "main": "src/index.ts",
+  "main": "dist/index.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
   },
   "triggers": {
-    "crons": ["10 17 * * *", "20 17 * * *", "40 18 * * *", "*/10 * * * *"]
+    "crons": [
+      "17 10 * * *",
+      "17 20 * * *",
+      "18 40 * * *",
+      "*/10 * * * *"
+    ]
   },
-  // 四条独立的cron任务（免费版最多支持5条）
-  // UTC时间：10 17 * * *  = 北京时间次日01:10
-  // UTC时间：20 17 * * *  = 北京时间次日01:20
-  // UTC时间：40 18 * * *  = 北京时间次日02:40
-  // UTC时间：*/10 * * * * = 每10分钟执行一次
   "kv_namespaces": [
     {
       "binding": "KG_KV",
