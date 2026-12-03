@@ -1,26 +1,26 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "kgcheckin",
-  "main": "src/index.js",
-  "compatibility_date": "2026-11-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "observability": {
-    "enabled": true
+"$schema": "node_modules/wrangler/config-schema.json",
+  “名称”：“kgcheckin”，
+“绑定值”：“KG_KV”，
+“兼容日期”：“2026-11-01”，
+“兼容性标志”：["nodejs_compat"]，
+"可观测性": {
+“启用状态”：true
   },
-  // 四条独立 cron（免费版上限 5 条），避免「每次调用 50 子请求」上限被突破：
+// 四条独立的cron任务（免费版最多支持5条），以此避免“每次调用时产生50个子请求”的限制被突破：
   //   10 17 * * * → 北京 01:10 概念版签到
-  //   20 17 * * * → 北京 01:20 豪华 VIP + 金币批次 A
-  //   40 18 * * * → 北京 02:40 金币批次 B + 兑换
+// 20 17 * * * → 北京 01:20 豪华 VIP + 金币批次 A
+//   40 18 * * * → 北京 02:40 金币批次 B + 兑换
   //   */10 * * * * → 每 10 分钟宝箱 1105 + 餐补 1108
-  "triggers": {
-    "crons": ["10 17 * * *", "20 17 * * *", "40 18 * * *", "*/10 * * * *"]
+“触发条件”：{
+“cron表达式”：["10 17 * * *", "20 17 * * *", "40 18 * * *", "*/10 * * * *"]
   },
-  // 首次部署前先创建 KV namespace 并把 id 填进来：
-  //   npx wrangler kv namespace create KG_KV
-  "kv_namespaces": [
+// 在首次部署之前，先创建KV命名空间，并填入对应的id：
+//   npx wrangler kv namespace create KG_KV
+“kv_namespaces”：[
     {
-      "binding": "KG_KV",
-      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+“绑定值”：“KG_KV”，
+“b541022c1d66112d58166d34868a0d58”：“请用KV命名空间标识符替换此值”
     }
   ]
 }
